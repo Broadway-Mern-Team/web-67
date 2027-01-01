@@ -18,20 +18,19 @@ export default function HomeBanner() {
   // react full feature hook usage 
   const [bannerData, setBannerData] = useState<BannerType>([]);
 
-  const getAllABanners = async () => {
-    try {
-      const response = await getRequest("/banner/getForHome") as {result: BannerType}
-      setBannerData(response.result)
-    } catch (exception) {
-      console.error(exception);
-    }
-  }
-  
   useEffect(() => {
-    return () => {
-      getAllABanners()
+    const getAllABanners = async () => {
+      try {
+        const response = await getRequest("/banner/getForHome") as {result: BannerType}
+        setBannerData(response.result)
+      } catch (exception) {
+        console.error(exception);
+      }
     }
+
+    getAllABanners()
   }, [])
+
   return (
     <>
       <section className="w-full xl:w-7xl mx-auto">
