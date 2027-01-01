@@ -19,7 +19,8 @@
       }
     ],
     "paths": {
-      "@/*": ["./*"]
+      "@/*": ["./*"],
+      "@/partials/*": ["./components/partials/*"]
     }
   },
   "include": [
